@@ -3,6 +3,7 @@
 
   var rows = Array.prototype.slice.call(document.querySelectorAll(".tracks .row"));
   var player = document.getElementById("player");
+  var playAll = document.getElementById("playall");
   var toggle = document.getElementById("player-toggle");
   var titleEl = document.getElementById("player-title");
   var seek = document.getElementById("seek");
@@ -29,6 +30,7 @@
       r.setAttribute("aria-pressed", "false");
     });
     player.classList.remove("is-playing");
+    if (playAll) { playAll.classList.remove("is-playing"); }
   }
 
   function markActive(row, playing) {
@@ -38,6 +40,7 @@
     row.parentNode.classList.add("is-playing");
     row.setAttribute("aria-pressed", playing ? "true" : "false");
     if (playing) { player.classList.add("is-playing"); }
+    if (playAll) { playAll.classList.toggle("is-playing", !!playing); }
     titleEl.textContent = row.getAttribute("data-title") || "";
     player.hidden = false;
   }
@@ -79,6 +82,17 @@
     row.setAttribute("aria-pressed", "false");
     row.addEventListener("click", function () { playRow(row); });
   });
+
+  if (playAll) {
+    playAll.addEventListener("click", function () {
+      if (!audio.paused) {
+        audio.pause();
+        if (current) { markActive(current, false); }
+        return;
+      }
+      if (rows.length) { playRow(rows[0]); }
+    });
+  }
 
   toggle.addEventListener("click", function () {
     if (!audio.src) { return; }
