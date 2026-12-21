@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>broski</title>
+<meta name="description" content="Songs and drawings.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Cg fill='%23fff'%3E%3Crect x='4' y='3' width='8' height='1.5'/%3E%3Crect x='4' y='7.25' width='8' height='1.5'/%3E%3Crect x='4' y='11.5' width='8' height='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="sheet">
+
+  <header class="masthead">
+    <h1>broski</h1>
+  </header>
+
+  <section id="music">
+<p class="empty">No songs yet. Put MP3 files in the <code>music</code> folder, then run <code>python3 build.py</code>.</p>
+  </section>
+
+  <section id="drawings">
+<p class="empty">No drawings yet. Put image files in the <code>drawings</code> folder, then run <code>python3 build.py</code>.</p>
+  </section>
+
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="player-inner">
+    <button class="row" id="player-toggle" type="button" aria-label="Play or pause">
+      <span class="play" aria-hidden="true"></span>
+    </button>
+    <div class="player-main">
+      <p class="player-title" id="player-title"></p>
+      <div class="seek">
+        <span class="clock" id="clock-now">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in song">
+        <span class="clock" id="clock-end">0:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog id="lightbox">
+  <form method="dialog"><button class="close" type="submit" aria-label="Close">Close</button></form>
+  <img id="lightbox-img" alt="">
+</dialog>
+
+<script src="player.js"></script>
+</body>
+</html>
